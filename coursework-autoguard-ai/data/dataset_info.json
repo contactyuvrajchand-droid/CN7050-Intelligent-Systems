@@ -1,0 +1,28 @@
+{
+  "dataset_name": "AutoGuard synthetic engine sensor dataset",
+  "rows": 10000,
+  "features": [
+    "engine_temperature",
+    "oil_pressure",
+    "rpm",
+    "vibration",
+    "coolant_temperature",
+    "battery_voltage"
+  ],
+  "target": "fault_label",
+  "classes": [
+    "Normal",
+    "Overheating",
+    "Low oil pressure",
+    "Engine misfire",
+    "Cooling system fault"
+  ],
+  "generation_seed": 20261127,
+  "origin": "Generated for this educational prototype; not measured vehicle telemetry.",
+  "quality_checks": [
+    "No missing values",
+    "No duplicate rows",
+    "All numeric values finite",
+    "Values clipped to documented plausible demo ranges"
+  ]
+}

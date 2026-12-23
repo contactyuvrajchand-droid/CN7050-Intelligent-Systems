@@ -1,0 +1,16 @@
+AUTOGUARD AI CHAT SETUP
+
+1. Copy .env.example and rename the copy to .env (same folder as run.py).
+2. Open .env and replace the placeholder with your OpenAI API key:
+   OPENAI_API_KEY=sk-your-real-key
+   OPENAI_MODEL=gpt-4o-mini
+3. Save the file.
+4. Stop AutoGuard in the terminal with Ctrl+C.
+5. Restart it:
+   python run.py
+6. Open the dashboard and click AI Chat.
+
+IMPORTANT:
+- A ChatGPT subscription does not include API usage credits. API billing is separate.
+- Keep your API key private. Never paste it into frontend files or share it.
+- The chatbot needs an internet connection and an API account with available usage.

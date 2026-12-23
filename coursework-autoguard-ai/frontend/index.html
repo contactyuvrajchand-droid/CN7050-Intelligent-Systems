@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoGuard AI | Vehicle Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261204-chat3">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">A</div><div><b>AutoGuard</b><small>AI VEHICLE INTELLIGENCE</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#diagnostics">⌁ <span>Diagnostics</span></a>
+      <a class="nav" href="#ai-chat" aria-label="Open AI Chat" title="AI Chat">✧ <span>AI Chat</span></a>
+      <a class="nav" href="#agents">◈ <span>AI Agents</span></a>
+      <div class="sidebar-bottom"><span class="online-dot"></span> Local system <b>Online</b><small>Prototype environment</small></div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar"><div><div class="eyebrow">VEHICLE MONITORING / OVERVIEW</div><h1>Vehicle health dashboard</h1></div>
+        <div class="top-right"><span class="live-pill"><i></i> SYSTEM ONLINE</span><div class="avatar">AG</div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Good evening.</h2><p>Monitor vehicle signals, identify abnormal behaviour and review AI-generated maintenance guidance.</p></div>
+        <button class="button button-secondary" id="resetBtn">↻ Reset readings</button>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card"><div class="metric-label">VEHICLE STATUS <span>◉</span></div><div class="metric-value" id="statusValue">Healthy</div><div class="metric-foot" id="statusFoot">No immediate issue detected</div></article>
+        <article class="metric-card"><div class="metric-label">PREDICTIVE RISK <span>⌁</span></div><div class="metric-value"><span id="riskValue">8</span><small>/100</small></div><div class="risk-track"><i id="riskBar"></i></div></article>
+        <article class="metric-card"><div class="metric-label">LIKELY CONDITION <span>⌖</span></div><div class="metric-value condition" id="faultValue">Normal</div><div class="metric-foot">Model diagnosis · demonstration</div></article>
+        <article class="metric-card"><div class="metric-label">AI AGENTS <span>◈</span></div><div class="metric-value">05 <small>active</small></div><div class="metric-foot">Coordinated analysis pipeline</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel engine-panel">
+          <div class="panel-head"><div><h3>Engine component overview</h3><p>Conceptual schematic · suspected area is highlighted after analysis</p></div><span class="tag">LIVE VIEW</span></div>
+          <div class="engine-wrap">
+            <svg class="engine-svg" viewBox="0 0 620 330" role="img" aria-label="Conceptual engine diagram">
+              <defs>
+                <linearGradient id="metal" x1="0" x2="1"><stop stop-color="#243448"/><stop offset="1" stop-color="#41566d"/></linearGradient>
+                <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="M102 108 L174 75 L440 75 L500 125 L500 246 L440 278 L150 278 L102 236 Z" fill="#111e2c" stroke="#40546a" stroke-width="3"/>
+              <rect x="166" y="111" width="280" height="126" rx="17" fill="url(#metal)" stroke="#7890a7" stroke-width="3"/>
+              <rect x="195" y="132" width="65" height="84" rx="8" class="part" id="part-engine"/>
+              <rect x="273" y="132" width="65" height="84" rx="8" class="part" id="part-oil"/>
+              <rect x="351" y="132" width="65" height="84" rx="8" class="part" id="part-misfire"/>
+              <path d="M228 132 V216 M306 132 V216 M384 132 V216" stroke="#a9bac9" stroke-width="4"/>
+              <path d="M183 97 H428 M183 251 H428" stroke="#5e7388" stroke-width="9" stroke-linecap="round"/>
+              <path d="M128 151 H166 M446 151 H486 M128 206 H166 M446 206 H486" stroke="#6d8296" stroke-width="11" stroke-linecap="round"/>
+              <circle cx="135" cy="178" r="23" fill="#1d3042" stroke="#668097" stroke-width="6"/>
+              <circle cx="483" cy="178" r="23" fill="#1d3042" stroke="#668097" stroke-width="6"/>
+              <path d="M218 74 V48 H390 V74" fill="none" stroke="#70869b" stroke-width="10" stroke-linecap="round"/>
+              <path d="M450 112 C520 92 543 125 543 154" fill="none" stroke="#58758c" stroke-width="13" stroke-linecap="round" id="part-cooling"/>
+              <path d="M450 235 C510 260 532 240 543 210" fill="none" stroke="#58758c" stroke-width="13" stroke-linecap="round"/>
+              <path d="M168 260 L145 295 H445 L423 260" fill="none" stroke="#465d73" stroke-width="9"/>
+              <text x="228" y="181" text-anchor="middle" class="svg-label">ENGINE</text>
+              <text x="306" y="181" text-anchor="middle" class="svg-label">OIL</text>
+              <text x="384" y="181" text-anchor="middle" class="svg-label">IGNITION</text>
+              <text x="310" y="318" text-anchor="middle" class="svg-caption">SIMPLIFIED ENGINE SYSTEM — NOT TO SCALE</text>
+            </svg>
+          </div>
+          <div class="diagram-legend"><span><i class="legend-dot normal"></i> Normal</span><span><i class="legend-dot warning"></i> Suspected area</span><span class="muted" id="highlightText">No component highlighted</span></div>
+        </article>
+
+        <article class="panel controls-panel" id="diagnostics">
+          <div class="panel-head"><div><h3>Diagnostic controls</h3><p>Choose a demo condition or enter readings</p></div></div>
+          <label class="field-label" for="scenario">SIMULATED VEHICLE SCENARIO</label>
+          <select id="scenario">
+            <option value="normal">Normal operating conditions</option>
+            <option value="overheating">Developing overheating</option>
+            <option value="low-oil">Low oil pressure</option>
+            <option value="misfire">Engine misfire</option>
+            <option value="cooling">Cooling system fault</option>
+          </select>
+          <div class="sensor-inputs">
+            <label>Engine temperature <span>°C</span><input id="engine_temperature" type="number" min="-50" max="250" value="92" step="0.1"><small class="field-hint" id="hint_engine_temperature">Engine temperature: -50 to 250 °C</small><small class="field-error" id="error_engine_temperature"></small></label>
+            <label>Oil pressure <span>PSI</span><input id="oil_pressure" type="number" min="0" max="200" value="42" step="0.1"><small class="field-hint" id="hint_oil_pressure">Oil pressure: 0 to 200 PSI</small><small class="field-error" id="error_oil_pressure"></small></label>
+            <label>Engine speed <span>RPM</span><input id="rpm" type="number" min="0" max="15000" value="1800"><small class="field-hint" id="hint_rpm">Engine speed: 0 to 15,000 RPM</small><small class="field-error" id="error_rpm"></small></label>
+            <label>Vibration <span>relative</span><input id="vibration" type="number" min="0" max="30" value="1.1" step="0.1"><small class="field-hint" id="hint_vibration">Vibration: 0 to 30</small><small class="field-error" id="error_vibration"></small></label>
+            <label>Coolant temperature <span>°C</span><input id="coolant_temperature" type="number" min="-50" max="250" value="88" step="0.1"><small class="field-hint" id="hint_coolant_temperature">Coolant temperature: -50 to 250 °C</small><small class="field-error" id="error_coolant_temperature"></small></label>
+            <label>Battery voltage <span>V</span><input id="battery_voltage" type="number" min="0" max="30" value="13.8" step="0.1"><small class="field-hint" id="hint_battery_voltage">Battery voltage: 0 to 30 V</small><small class="field-error" id="error_battery_voltage"></small></label>
+          </div>
+          <div id="validationSummary" class="validation-summary hidden" role="alert"></div>
+          <button class="button button-primary full" id="analyseBtn">Run AI diagnostic <span>→</span></button>
+          <div class="upload-row"><label for="csvFile">Or analyse vehicle data from CSV</label><input id="csvFile" type="file" accept=".csv"></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>Sensor telemetry</h3><p>Current values submitted to the diagnostic pipeline</p></div><span class="tag">6 SIGNALS</span></div>
+          <div class="telemetry-grid" id="telemetry">
+            <div class="telemetry-item"><span>Engine temperature</span><b>92 °C</b></div>
+            <div class="telemetry-item"><span>Oil pressure</span><b>42 PSI</b></div>
+            <div class="telemetry-item"><span>Engine speed</span><b>1,800 RPM</b></div>
+            <div class="telemetry-item"><span>Vibration</span><b>1.1</b></div>
+            <div class="telemetry-item"><span>Coolant temperature</span><b>88 °C</b></div>
+            <div class="telemetry-item"><span>Battery voltage</span><b>13.8 V</b></div>
+          </div>
+        </article>
+        <article class="panel report-panel">
+          <div class="panel-head"><div><h3>Diagnostic report</h3><p>Agent findings and recommended next steps</p></div><span class="tag">AI REPORT</span></div>
+          <div id="reportEmpty" class="empty-state">Run a diagnostic to see the five agents' findings here.</div>
+          <div id="report" class="report-content hidden"></div>
+        </article>
+      </section>
+
+
+      <section class="panel chat-panel" id="ai-chat">
+        <div class="panel-head">
+          <div><h3>AutoGuard AI Chat</h3><p>Ask anything about vehicles, engines, maintenance or your diagnostic results</p></div>
+          <span class="tag" id="chatStatusTag">AI CHAT</span>
+        </div>
+        <div class="chat-layout">
+          <div class="chat-welcome" id="chatWelcome">
+            <div class="chat-orb">✧</div>
+            <h2>What can I help you with?</h2>
+            <p>Ask a question in your own words. I can explain automotive concepts, answer follow-ups and use your latest AutoGuard diagnostic when relevant.</p>
+            <div class="prompt-chips">
+              <button type="button" class="prompt-chip">Why do engines overheat?</button>
+              <button type="button" class="prompt-chip">Explain my diagnostic report</button>
+              <button type="button" class="prompt-chip">How does a turbocharger work?</button>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        </div>
+        <div class="chat-error hidden" id="chatError" role="alert"></div>
+        <form class="chat-form" id="chatForm">
+          <textarea id="chatInput" rows="3" maxlength="4000" placeholder="Ask AutoGuard about engines, faults, maintenance or your diagnostic…" aria-label="Message AutoGuard AI"></textarea>
+          <button class="chat-send" id="chatSend" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div class="chat-footnote">AI-generated answers can be inaccurate. Verify safety-critical vehicle advice with a qualified mechanic.</div>
+      </section>
+
+      <section class="panel agents-panel" id="agents">
+        <div class="panel-head"><div><h3>Agent activity</h3><p>Five specialised agents contribute to each diagnostic</p></div></div>
+        <div class="agent-list">
+          <div><span class="agent-icon">01</span><section><b>Sensor Monitoring Agent</b><small>Checks sensor readings against operating ranges</small></section><em>READY</em></div>
+          <div><span class="agent-icon">02</span><section><b>Anomaly Detection Agent</b><small>Uses Isolation Forest to flag unusual patterns</small></section><em>READY</em></div>
+          <div><span class="agent-icon">03</span><section><b>Fault Diagnosis Agent</b><small>Classifies the most likely demonstration fault</small></section><em>READY</em></div>
+          <div><span class="agent-icon">04</span><section><b>Predictive Risk Agent</b><small>Calculates an illustrative risk score</small></section><em>READY</em></div>
+          <div><span class="agent-icon">05</span><section><b>Maintenance Advisor Agent</b><small>Suggests inspection and maintenance actions</small></section><em>READY</em></div>
+        </div>
+      </section>
+      <footer>AutoGuard AI prototype · Synthetic training data · Not a certified automotive safety or diagnostic product.</footer>
+    </main>
+  </div>
+  <script src="/static/app.js?v=20261204-chat3"></script>
+</body>
+</html>
